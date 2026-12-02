@@ -8,6 +8,27 @@ use chobie\Jira\Issue;
 class IssueTest extends AbstractTestCase
 {
 
+	public function testIssueMetadataAndExpandedInformation()
+	{
+		$self = 'https://jira.example.com/rest/api/2/issue/10001';
+		$fields = array('summary' => 'Test issue');
+		$changelog = array('histories' => array(array('id' => '10002')));
+		$issue = new Issue(array(
+			'id' => '10001',
+			'key' => 'TEST-1',
+			'self' => $self,
+			'fields' => $fields,
+			'expand' => 'changelog',
+			'changelog' => $changelog,
+		));
+
+		$this->assertSame('10001', $issue->getId());
+		$this->assertSame('TEST-1', $issue->getKey());
+		$this->assertSame($self, $issue->getSelf());
+		$this->assertSame($fields, $issue->getFields());
+		$this->assertSame(array('changelog' => $changelog), $issue->getExpandedInformation());
+	}
+
 	public function testGetters()
 	{
 		$issue = new Issue(array(

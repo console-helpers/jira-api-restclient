@@ -205,7 +205,16 @@ abstract class AbstractClientTestCase extends AbstractTestCase
 
 	public function testCommunicationError()
 	{
-		$this->markTestIncomplete('TODO');
+		$this->expectException(Exception::class);
+		$this->expectExceptionMessage('Jira request failed:');
+
+		$this->client->sendRequest(
+			Api::REQUEST_GET,
+			'/issue/TEST-1',
+			array(),
+			'unsupported-jira-test://localhost',
+			new Anonymous()
+		);
 	}
 
 	public function testUnauthorizedRequest()
