@@ -368,7 +368,7 @@ class Api
 	}
 
 	/**
-	 * Add a comment to a ticket.
+	 * Add a comment to an issue.
 	 *
 	 * @param string       $issue_key Issue key should be "YOURPROJ-221".
 	 * @param array|string $params    Params.
@@ -449,7 +449,7 @@ class Api
 	}
 
 	/**
-	 * Get available transitions for a ticket.
+	 * Get available transitions for an issue.
 	 *
 	 * @param string $issue_key Issue key should be "YOURPROJ-22".
 	 * @param array  $params    Params.
@@ -463,7 +463,7 @@ class Api
 	}
 
 	/**
-	 * Transition a ticket.
+	 * Transition an issue.
 	 *
 	 * @param string $issue_key Issue key should be "YOURPROJ-22".
 	 * @param array  $params    Params.
